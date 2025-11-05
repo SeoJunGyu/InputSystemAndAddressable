@@ -16,6 +16,7 @@ public class SimpleController_UsingPlayerInput : MonoBehaviour
     private Vector2 m_Look;
     private Vector2 m_Move;
 
+    //InputAction.CallbackContext : 이러한 방식으로 인풋의 값을 읽는다. (구조체가 반환된다.)
     public void OnMove(InputAction.CallbackContext context)
     {
         m_Move = context.ReadValue<Vector2>();
@@ -31,8 +32,9 @@ public class SimpleController_UsingPlayerInput : MonoBehaviour
         switch (context.phase)
         {
             case InputActionPhase.Performed:
-                if (context.interaction is SlowTapInteraction)
+                if (context.interaction is SlowTapInteraction) //Interaction 타입 검사
                 {
+                    //duration : 눌린 시간
                     StartCoroutine(BurstFire((int)(context.duration * burstSpeed)));
                 }
                 else

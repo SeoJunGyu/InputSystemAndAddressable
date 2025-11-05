@@ -10,6 +10,7 @@ public class SimpleController_UsingActionAsset : MonoBehaviour
     public float burstSpeed;
     public GameObject projectile;
 
+    //이제는 안쓰는 인풋 시스템 방식이다. -> 지원을 안함
     private SimpleControls m_Controls;
     private bool m_Charging;
     private Vector2 m_Rotation;
